@@ -51,6 +51,10 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .ad-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Enlace para saltar al contenido: oculto arriba hasta que recibe el foco con el teclado (WCAG 2.4.1) */
+.saltar{position:absolute;top:-100px;left:16px;z-index:100;padding:12px 18px;border-radius:var(--r-sm);background:var(--text);color:var(--on-dark);font-weight:600;text-decoration:none;transition:top .15s}
+.saltar:focus{top:12px}
+#contenido:focus{outline:none}
 .ad-mt{margin-top:16px}.ad-mt2{margin-top:48px!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 

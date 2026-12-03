@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block titulo %}Administration{% endblock %} · CDMX Weather</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><script src="{{ url_for('static', filename='admin.js') }}" defer></script></head>
-<body class="admin"><svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+<body class="admin"><a class="saltar" href="#contenido">Skip to main content</a><svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
 <symbol id="add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></symbol>
@@ -45,7 +45,7 @@
 {% if puede is not defined or puede.mi_perfil %}<a href="{{ url_for('perfil') }}"{% if seccion == 'perfil' %} class="activo" aria-current="page"{% endif %}>My profile</a>{% endif %}
 </nav>{% endif %}
 </header>
-<main class="{% block main_clase %}ad-main{% endblock %}">
+<main id="contenido" tabindex="-1" class="{% block main_clase %}ad-main{% endblock %}">
 {% block migas %}{% endblock %}
 <div class="ad-alertas">
 {% if mode == 'demo' and datos_reales %}<div class="ad-alerta info" role="status">{{ icon('info') }}<span class="cuerpo"><span class="titulo">Offline mode</span>{{ '{:,}'.format(datos_reales) }} real Open-Meteo readings loaded from this computer. Changes are kept in memory only and are lost when the portal closes. AWS is not used.</span></div>

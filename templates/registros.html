@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hourly records · Mexico City Weather</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
-<body class="publico">{% from 'weather_icons.html' import wx %}{% from 'icons.html' import icon %}<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+<body class="publico"><a class="saltar" href="#contenido">Skip to main content</a>{% from 'weather_icons.html' import wx %}{% from 'icons.html' import icon %}<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
 <symbol id="back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></symbol>
@@ -15,7 +15,7 @@
 <nav class="pub-nav" aria-label="Sections"><a href="{{ url_for('public_home') }}#dias">7-day forecast</a><a href="{{ url_for('public_home') }}#horas">Hourly</a><a href="{{ url_for('registros_publicos') }}" class="activo" aria-current="page">Past readings</a></nav>
 <a class="ad-btn {{ 'primario' if current_user else '' }} pub-acceso" href="{{ url_for('inicio') if current_user else url_for('login') }}">{{ icon('table') if current_user else icon('key') }} {{ 'Admin panel' if current_user else 'Admin sign-in' }}</a>
 </div></header>
-<main class="pub">
+<main id="contenido" tabindex="-1" class="pub">
 <section class="reg-cabeza" aria-labelledby="t-reg">
 <div>
 <span class="pub-eyebrow">Past readings · read only</span>
