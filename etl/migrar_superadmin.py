@@ -90,7 +90,8 @@ def reglas_check_de_roles(cur):
 
 def ampliar_check(cur):
     """Cambia la regla del código de rol en una sola sentencia (DDL atómico en InnoDB)."""
-    reglas = reglas_check_de_roles(cur)
+    # RDS puede devolver la regla con las comillas escapadas (_utf8mb4\'ADMIN\'): se compara sin las barras.
+    reglas = [(nombre, regla.replace("\\", "")) for nombre, regla in reglas_check_de_roles(cur)]
     if any("SUPERADMIN" in regla for _, regla in reglas):
         return False
     viejas = [nombre for nombre, regla in reglas if "'ADMIN'" in regla]

@@ -109,6 +109,19 @@ class MigracionTests(unittest.TestCase):
         self.assertFalse(M.ampliar_check(cursor))
         self.assertFalse(any(s.startswith("ALTER") for s in cursor.sentencias))
 
+    def test_ampliar_la_regla_check_con_comillas_escapadas_de_rds(self):
+        """Así devolvió RDS MySQL la regla el 26-nov: con \\' en lugar de '. Antes no se detectaba
+        roles_chk_1, quedaban dos reglas y el INSERT de SUPERADMIN fallaba con el error 3819."""
+        rds = r"(`code` in (_utf8mb4\'ADMIN\',_utf8mb4\'DATA_ENTRY\',_utf8mb4\'ANALYST\'))"
+        cursor = CursorSimulado([("roles_chk_1", rds)])
+        self.assertTrue(M.ampliar_check(cursor))
+        self.assertEqual(cursor.sentencias[-1], "ALTER TABLE roles DROP CHECK `roles_chk_1`, ADD CONSTRAINT "
+                         "roles_code_chk CHECK (code IN ('SUPERADMIN', 'ADMIN', 'DATA_ENTRY', 'ANALYST'))")
+        ya_migrada = r"(`code` in (_utf8mb4\'SUPERADMIN\',_utf8mb4\'ADMIN\'))"
+        cursor = CursorSimulado([("roles_code_chk", ya_migrada)])
+        self.assertFalse(M.ampliar_check(cursor))
+        self.assertFalse(any(s.startswith("ALTER") for s in cursor.sentencias))
+
     def test_si_rds_no_permite_triggers_se_explica_y_sigue(self):
         listo, error = M.instalar_triggers(CursorSimulado(falla_en="CREATE TRIGGER"))
         self.assertFalse(listo)
